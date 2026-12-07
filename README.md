@@ -46,7 +46,9 @@ at 5 sessions/week  -> $3.54/session at month 36
 5 sessions/week wins, saves $4.79/session
 ```
 
-`--json` for machine output.
+`--json` for machine output. In a single-habit estimate, a window with no
+sessions (for example, `--week 0` or `--months 0`) reports
+`"amortized_cost_per_session": null` in JSON and `n/a` in text.
 
 ## Honest limits
 

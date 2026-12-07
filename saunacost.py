@@ -75,18 +75,22 @@ def main() -> int:
 
     total = args.week * 4.345 * args.months
     sc = session_cost(args.gear, total, util)
+    has_sessions = total > 0
     if args.json:
         print(json.dumps({"utility_per_session": round(util, 4),
                           "annual_sessions": round(annual_sessions(args.week), 1),
                           "sessions_in_window": round(total, 1),
-                          "amortized_cost_per_session": round(sc, 4),
+                          "amortized_cost_per_session": round(sc, 4) if has_sessions else None,
                           "break_even_visits": None if be == float("inf") else round(be, 1)}))
         return 0
     print(f"Sessions/week                    {args.week:>10g}")
     print(f"Annual sessions                  {annual_sessions(args.week):>10,.0f}")
     print(f"Sessions in window               {total:>10,.0f}")
     print(f"Utility/session                 ${util:>9,.2f}")
-    print(f"Amortized cost/session          ${sc:>9,.2f}")
+    if has_sessions:
+        print(f"Amortized cost/session          ${sc:>9,.2f}")
+    else:
+        print("Amortized cost/session          n/a (no sessions in window)")
     if be == float("inf"):
         print("Break-even                       never (alternative beats your utility line)")
     else:
