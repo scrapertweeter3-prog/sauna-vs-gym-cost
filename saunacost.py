@@ -69,8 +69,12 @@ def main() -> int:
             print(f"at {w:g} sessions/week  -> ${c:,.2f}/session at month {args.months}")
         best = min(rows, key=lambda r: r[1])
         worst = max(rows, key=lambda r: r[1])
-        print(f"{best[0]:g} sessions/week wins, saves "
-              f"${worst[1] - best[1]:,.2f}/session")
+        best_cost, worst_cost = round(best[1], 2), round(worst[1], 2)
+        if best_cost == worst_cost:
+            print(f"tie at ${best_cost:,.2f}/session")
+        else:
+            print(f"{best[0]:g} sessions/week wins, saves "
+                  f"${worst_cost - best_cost:,.2f}/session")
         return 0
 
     total = args.week * 4.345 * args.months
